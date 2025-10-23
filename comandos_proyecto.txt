@@ -1,0 +1,70 @@
+# ============================================
+# COMANDOS PARA CREAR PROYECTO DJANGO CON UV
+# ============================================
+
+# 1. Verificar instalación de uv
+uv --version
+
+# 2. Inicializar proyecto Python con uv
+uv init backend --python 3.13
+
+# 3. Entrar a la carpeta del proyecto
+cd backend
+
+# 4. Instalar Django
+uv add django
+
+# 5. Crear proyecto Django (con módulo 'core')
+uv run django-admin startproject core .
+
+# 6. Aplicar migraciones iniciales
+uv run python manage.py migrate
+
+# 7. Crear superusuario
+uv run python manage.py createsuperuser --username admin --email admin@fichas.com --noinput
+
+# 8. Establecer contraseña del superusuario
+uv run python manage.py shell -c "from django.contrib.auth import get_user_model; User = get_user_model(); u = User.objects.get(username='admin'); u.set_password('admin123'); u.save(); print('✅ Password configurado: admin123')"
+
+# 9. Crear aplicación Django (ejemplo: fichas)
+uv run python manage.py startapp fichas
+
+# 10. Iniciar servidor de desarrollo
+uv run python manage.py runserver
+
+# ============================================
+# COMANDOS ÚTILES ADICIONALES
+# ============================================
+
+# Crear una nueva aplicación Django
+uv run python manage.py startapp <nombre_app>
+
+# Crear migraciones después de cambios en modelos
+uv run python manage.py makemigrations
+
+# Aplicar migraciones pendientes
+uv run python manage.py migrate
+
+# Instalar nuevos paquetes
+uv add <nombre_paquete>
+
+# Eliminar paquetes
+uv remove <nombre_paquete>
+
+# Actualizar todos los paquetes
+uv sync
+
+# Ejecutar shell de Django
+uv run python manage.py shell
+
+# Ver lista de comandos disponibles
+uv run python manage.py help
+
+# ============================================
+# INFORMACIÓN DEL PROYECTO CREADO
+# ============================================
+# Nombre del módulo principal: core
+# Base de datos: SQLite (db.sqlite3)
+# Usuario admin: admin / admin123
+# URL desarrollo: http://127.0.0.1:8000
+# URL admin: http://127.0.0.1:8000/admin
